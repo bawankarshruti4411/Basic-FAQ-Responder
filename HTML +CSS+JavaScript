@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Institute FAQ Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 400px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .chat-box {
+            height: 350px;
+            padding: 10px;
+            overflow-y: auto;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .message {
+            margin: 8px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .user {
+            background: #3498db;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .bot {
+            background: #ecf0f1;
+            color: black;
+        }
+
+        .chat-input {
+            display: flex;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1a252f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="chat-header">Symbiosis Institute Chatbot 🤖</div>
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">
+            Hello! Ask me about institute timings, fees, courses, contact details, etc.
+        </div>
+    </div>
+    <div class="chat-input">
+        <input type="text" id="userInput" placeholder="Type your question..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById("userInput");
+        const userText = input.value.trim();
+        if (userText === "") return;
+
+        addMessage(userText, "user");
+        const botReply = getBotResponse(userText);
+        setTimeout(() => addMessage(botReply, "bot"), 500);
+
+        input.value = "";
+    }
+
+    function addMessage(text, sender) {
+        const chatBox = document.getElementById("chatBox");
+        const msgDiv = document.createElement("div");
+        msgDiv.className = "message " + sender;
+        msgDiv.innerText = text;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+        input = input.toLowerCase();
+
+        if (input.includes("timing") || input.includes("hours"))
+            return "The institute operates from 9:00 AM to 5:00 PM, Monday to Friday.";
+
+        else if (input.includes("office"))
+            return "Office hours are from 10:00 AM to 4:00 PM.";
+
+        else if (input.includes("course"))
+            return "We offer B.Tech, M.Tech, MBA, and Diploma programs.";
+
+        else if (input.includes("admission"))
+            return "Admissions are through entrance exams followed by counseling.";
+
+        else if (input.includes("fees"))
+            return "Fee structure varies by course. Please check the official website.";
+
+        else if (input.includes("scholarship"))
+            return "Scholarships are available for eligible students.";
+
+        else if (input.includes("contact") || input.includes("phone"))
+            return "You can contact us at +91-9876543210.";
+
+        else if (input.includes("email"))
+            return "Our email ID is info@institute.edu.";
+
+        else if (input.includes("location") || input.includes("address"))
+            return "We are located in Nagpur, Maharashtra.";
+
+        else if (input.includes("hostel"))
+            return "Yes, hostel facilities are available for boys and girls.";
+
+        else if (input.includes("placement"))
+            return "We provide placement assistance with reputed companies.";
+
+        else if (input.includes("library"))
+            return "The library is open from 9:00 AM to 8:00 PM.";
+
+        else if (input.includes("exam"))
+            return "Exams are conducted as per the academic calendar.";
+
+        else if (input.includes("website"))
+            return "Visit our website at www.institute.edu.";
+
+        else if (input.includes("bye") || input.includes("exit"))
+            return "Thank you for chatting! Have a great day 😊";
+
+        else
+            return "Sorry, I didn't understand. Please ask about timings, fees, courses, or contact details.";
+    }
+</script>
+
+</body>
+</html>
